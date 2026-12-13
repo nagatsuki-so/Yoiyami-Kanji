@@ -90,7 +90,7 @@
   .screen.active{ display:flex; }
   /* その場でふわっと現れる（透明度だけを変える）。
      位置をずらすと、margin では高さが一瞬増えてスクロールバーが出て、transform では
-     「タイトルへ戻る」リンクの位置の基準が変わって跳ねてしまうため、動きは付けない */
+     「ホームへ戻る」リンクの位置の基準が変わって跳ねてしまうため、動きは付けない */
   @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
 
   /* ---------- 共通アイコンボタン（音声・ホーム等） ---------- */
@@ -146,7 +146,7 @@
     border-radius:6px; font-size:14px; cursor:pointer;
   }
 
-  /* 「タイトルへ戻る」リンク */
+  /* 「ホームへ戻る」リンク */
   .link-back{
     margin-top:18px; text-align:center;
     font-size:13px; color:var(--bone-dim);
@@ -167,7 +167,7 @@
     text-align:center; font-size:11px; color:var(--bone-dim);
     padding:0px 0 25px;
   }
-  footer.credit .footer-links a{ color:#d4cabb; }
+  footer.credit .footer-links a{ color:#bdb2a2; }
   footer.credit .footer-links a:hover{ color:var(--blood-bright); }
 
   /* ---------- PC(デスクトップ)：ウィンドウ中央にアプリを配置 ---------- */

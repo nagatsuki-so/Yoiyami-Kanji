@@ -24,7 +24,7 @@
   <div class="ko-text">―來る</div>
 </div>
 
-<!-- ▼ 段階3（罰）。data-variant で3種類のうち1つを表示する -->
+<!-- ▼ 段階3（罰）。data-variant で4種類のうち1つを表示する -->
 <div class="kaii-punish" id="kaii-punish" aria-hidden="true">
 
   <!-- 1. 一つ目（しめ縄の向こうの一つ目の怪物 → 目の大写し → 飛びかかってくる → 黒画面。動画の音声も使う） -->
@@ -43,5 +43,11 @@
   <!-- 素材：Runwayで生成した動画（_materials/陰陽師.mp4 を切り出さずに再圧縮）。動画のあとの黒画面はdata-phaseで切替 -->
   <div class="kp-scene kp-onmyoji" id="kp-onmyoji">
     <video class="kp-video kp-onmyoji-video" id="kp-onmyoji-video" data-kaii-video src="assets/kaii/onmyoji.mp4" playsinline preload="none"></video>
+  </div>
+
+  <!-- 4. 奪衣婆（賽の河原の老婆 → 目の前に迫る → 顔が見え、手を伸ばしてレンズを覆う → 暗転して笑い声。動画の音声も使う） -->
+  <!-- 素材：Runwayで生成した動画（_materials/奪衣婆.mp4 を切り出さずに再圧縮。最後の約4秒の黒画面と笑い声も動画に含む） -->
+  <div class="kp-scene kp-datsueba">
+    <video class="kp-video kp-datsueba-video" id="kp-datsueba-video" data-kaii-video src="assets/kaii/datsueba.mp4" playsinline preload="none"></video>
   </div>
 </div>

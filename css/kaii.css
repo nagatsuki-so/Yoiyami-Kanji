@@ -2,7 +2,7 @@
      怪異演出（怪異乱入「あり」かつ怪異演出フラグ付きの問題でのみ発生）
      段階1：予兆 .kaii-omen
      段階2：継続 .kaii-bg + .kaii-ambient + .kaii-timer（#app.kaii-active の間）
-     段階3：罰   .kaii-punish（data-variant で eye / face / onmyoji を切替）
+     段階3：罰   .kaii-punish（data-variant で eye / face / onmyoji / datsueba を切替）
      ※光過敏性への配慮として、明滅・コマ飛びはいずれも1秒に3回以下に抑えている
      ※このファイルは css/ フォルダにあるため、素材の参照は ../assets/ から始める
      ============================================================ */
@@ -192,7 +192,8 @@
   }
   .kaii-punish[data-variant="eye"] .kp-eye,
   .kaii-punish[data-variant="face"] .kp-face,
-  .kaii-punish[data-variant="onmyoji"] .kp-onmyoji{ display:flex; }
+  .kaii-punish[data-variant="onmyoji"] .kp-onmyoji,
+  .kaii-punish[data-variant="datsueba"] .kp-datsueba{ display:flex; }
 
   /* ---------- 罰1：一つ目（Runwayで生成した動画を画面いっぱいに流す） ----------
      白い女と同じく横長の動画を画面いっぱいに広げる。怪物も目も中央にある。
@@ -222,6 +223,15 @@
     width:100%; height:100%; object-fit:cover;
   }
   .kp-onmyoji[data-phase="black"] .kp-onmyoji-video{ visibility:hidden; }
+
+  /* ---------- 罰4：奪衣婆（Runwayで生成した動画を画面いっぱいに流す） ----------
+     白い女と同じく横長の動画を画面いっぱいに広げる。老婆も伸びてくる手も中央にある。
+     最後の黒画面（笑い声）は動画に含まれるため、黒画面への切り替えはしない */
+  .kp-datsueba{ background:#000; }
+  .kp-datsueba-video{
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover;
+  }
 
   /* ---------- 怪異乱入時の結果シート ---------- */
   .feedback-sheet{ position:relative; }

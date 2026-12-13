@@ -50,29 +50,27 @@
   #screen-title .title-block{ margin-top:20px; }      /* 「魑」とタイトルの間 +20px */
   #screen-title .seal-divider{ margin:20px auto; }     /* タイトルと概要文の間 +10px×2 */
   #screen-title .btn-start{ margin-top:20px; }         /* ボタン1個分（56px）下げる */
-  /* 「封を解く」の下の「遊び方はこちら」（howto.html へ移動）。白と黒の間をゆっくり明滅させる。
+  /* 「封を解く」の下の「遊び方はこちら」（howto.html へ移動）。明滅はさせず、ボルドー寄りの暗い赤で置く。
+     左上の「宵闇コラム」（--blood-bright）より一段暗くして区別する。
      ボタンとの間は、画面の gap（28px）を 14px に詰める */
   .title-howto{
     margin-top:-14px;
     font-size:12px; letter-spacing:.08em;
-    color:var(--bone);
+    color:#a3243a;
     text-decoration:underline; text-underline-offset:3px;
-    animation:howtoBlink 2.6s ease-in-out infinite;
-  }
-  @keyframes howtoBlink{
-    0%, 100% { color:var(--bone); }
-    50% { color:#2a2428; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .title-howto{ animation:none; }
   }
   /* ボタン押下後に「問題を召喚中…」を出す欄。普段は空なので、リンクとの間を詰めて余白を取りすぎないようにする */
   .title-hint{ font-size:12px; color:var(--bone-dim); opacity:.7; margin:-14px 0 0; }
 
-  /* 左上の「開発者手記」：下の「宵闇コラム」と同じ、赤い筆文字の下線リンク。
-     他の画面の「タイトルへ戻る」と同じく左上に絶対配置し、中央の「魑」などの位置に影響させない */
-  .notes-ofuda{
+  /* 左上のリンク（開発者手記・宵闇コラム）を横に並べる枠。
+     他の画面の「ホームへ戻る」と同じく左上に絶対配置し、中央の「魑」などの位置に影響させない */
+  .title-corner-links{
     position:absolute; top:12px; left:14px; z-index:5;
+    display:flex; align-items:center;
+    gap:24px; /* 誤タップを防ぐため、2つのリンクの間を広めに空ける */
+  }
+  /* 「開発者手記」：隣の「宵闇コラム」と同じ、赤い筆文字の下線リンク */
+  .notes-ofuda{
     padding:0; background:none; border:none;
     font-family:'Yuji Syuku',serif; font-size:13px; letter-spacing:.1em; line-height:1;
     color:var(--blood-bright);
@@ -80,9 +78,8 @@
     cursor:pointer;
   }
   .notes-ofuda:hover{ color:var(--bone); }
-  /* 左上の「宵闇コラム」：開発者手記の下に、左端を揃えて置く。明滅はさせず赤で目立たせる */
+  /* 「宵闇コラム」：開発者手記の右隣に置く。明滅はさせず赤で目立たせる */
   .title-column{
-    position:absolute; top:34px; left:14px; z-index:5;
     font-family:'Yuji Syuku',serif; font-size:13px; letter-spacing:.1em; line-height:1;
     color:var(--blood-bright);
     text-decoration:underline; text-underline-offset:3px;

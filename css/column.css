@@ -6,10 +6,12 @@
   /* 冒頭の導入文 */
   .legal .lead{ color:var(--bone-dim); }
 
-  /* 漢字ごとの見出し：漢字を大きな筆文字で、横に読みを添える */
+  /* 漢字ごとの見出し：漢字を大きな筆文字で、横に読みを添える。
+     区切り線は難易度の行の上に引くため、共通の下線（legal.css）は使わない */
   .legal .kanji-head{
     display:flex; align-items:baseline; flex-wrap:wrap;
     gap:4px 14px;
+    padding-bottom:0; border-bottom:none;
   }
   .legal .kanji-head .kanji{
     font-size:32px;
@@ -24,17 +26,22 @@
     color:var(--bone-dim);
   }
 
-  /* 見出しの右の「ゲームでの出題難易度」。説明の文字と札を1つにまとめ、離れずに一緒に折り返す */
+  /* 「ゲームでの出題難易度」と札。語の長さにかかわらず必ず2行目に、左寄せで出す。
+     上に区切り線を引き、漢字・読みと分ける */
   .legal .kanji-head .level-wrap{
-    align-self:center;
-    margin-left:auto; /* 右端に寄せ、左の漢字・読みと分ける */
-    display:inline-flex; align-items:center; gap:8px;
+    flex-basis:100%; /* 1行を丸ごと使い、必ず改行させる */
+    display:flex; align-items:center; gap:8px;
+    margin-top:2px;
+    padding-top:8px;
+    border-top:1px solid var(--line);
     font-family:'Zen Kaku Gothic New',sans-serif;
     font-size:12.5px;
     letter-spacing:.06em;
     color:var(--bone-dim);
     white-space:nowrap;
   }
+  /* 「ゲームでの出題難易度」の頭に「＊」を付けて、本文と区別しやすくする */
+  .legal .kanji-head .level-wrap::before{ content:"＊"; margin-right:-6px; }
   /* 難易度の札。易しい＝白、普通＝紫、難しい＝赤 */
   .legal .kanji-head .level{
     padding:2px 10px;
@@ -84,7 +91,7 @@
     color:var(--bone-dim);
   }
 
-  /* 末尾のリンク（コラム一覧へ／ゲームに戻る）を横に並べる */
+  /* 末尾のリンク（コラム一覧へ／ホームへ戻る）を横に並べる */
   .legal .column-nav{
     display:flex; justify-content:center; flex-wrap:wrap;
     gap:8px 28px;

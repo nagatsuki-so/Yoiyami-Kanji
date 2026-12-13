@@ -4,7 +4,7 @@
    途中でホームへ戻った時などは cancel() で token を進め、進行中の非同期処理をすべて打ち切る
    ============================================================ */
 
-// 動作確認用：URLに ?kaii=eye|face|onmyoji|all を付けると、怪異乱入「あり」の時に
+// 動作確認用：URLに ?kaii=eye|face|onmyoji|datsueba|all を付けると、怪異乱入「あり」の時に
 // 全問題で怪異演出が発生し、罰演出の種類も固定される（all はランダム）
 const KAII_DEBUG = new URLSearchParams(location.search).get("kaii");
 
@@ -18,7 +18,7 @@ const Kaii = (() => {
   const OMEN_MS = 2200;          // 段階1の長さ
   const OMEN_FADE_MS = 300;      // 予兆が消えて問題が見えるまで
   const PUNISH_FADE_MS = 360;    // 罰演出が消えて結果シートが見えるまで
-  const VARIANTS = ["eye", "face", "onmyoji"];
+  const VARIANTS = ["eye", "face", "onmyoji", "datsueba"];
 
   const app = document.getElementById("app");
   const omen = document.getElementById("kaii-omen");
@@ -38,7 +38,8 @@ const Kaii = (() => {
   const eyeScene = document.getElementById("kp-eye");
   const faceVideo = document.getElementById("kp-face-video");
   const onmyojiVideo = document.getElementById("kp-onmyoji-video");
-  const sceneVideos = [eyeVideo, faceVideo, onmyojiVideo];
+  const datsuebaVideo = document.getElementById("kp-datsueba-video");
+  const sceneVideos = [eyeVideo, faceVideo, onmyojiVideo, datsuebaVideo];
   let preloaded = false;
 
   let token = 0;            // cancel() のたびに進める。古い非同期処理は自分の token と比べて打ち切る
@@ -68,7 +69,7 @@ const Kaii = (() => {
     if(p && p.catch) p.catch(() => {}); // 再生が拒否されても演出自体は続ける
   }
 
-  // 動画の音声ごと頭から再生する（一つ目・白い女・陰陽師の霊で使用）。ミュート中は音を消して再生する。
+  // 動画の音声ごと頭から再生する（一つ目・白い女・陰陽師の霊・奪衣婆で使用）。ミュート中は音を消して再生する。
   // 音声付きの再生がブラウザに拒否された時（時間切れで始まった時など、直前に操作がない場合に起こりうる）は、
   // 音を消して再生し直す。動画の音が実際に出ているかどうかを返す
   async function playVideoWithSound(v, stillAt){
@@ -277,6 +278,23 @@ const Kaii = (() => {
       onmyojiScene.dataset.phase = "black";
       onmyojiVideo.pause();
       await wait(2000);
+    },
+
+    // 4. 奪衣婆：Runwayで生成した動画（15秒）を音声ごと流す。
+    //   賽の河原で座る老婆（0〜5秒）→ 目の前に立つ（5.3秒）→ 一気に迫る（6秒）→ 顔が見え、手を伸ばしてレンズを覆う（6.7〜11秒）→ 暗転して笑い声（11〜15秒）
+    //   BGMは止める。動画の音が出せなかった時だけ、迫ってくる6秒目に合成の衝撃音「ズン」を鳴らす
+    async datsueba(t){
+      SoundEngine.setBgmSilenced(true);
+      const hasSound = await playVideoWithSound(datsuebaVideo, 7.5);
+      if(!alive(t)) return;
+      if(!hasSound && !SoundEngine.muted){
+        await wait(6000);
+        if(!alive(t)) return;
+        SoundEngine.playBoomSfx("zun");
+        await wait(9000);
+      } else {
+        await wait(15000);
+      }
     },
   };
 
